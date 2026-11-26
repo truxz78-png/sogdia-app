@@ -711,6 +711,20 @@
       "backup": null,
       "official": "https://www.campdavid-soccx-shop.cz/",
       "active": "primary"
+    },
+    {
+      "id": "lazada-my",
+      "name": "Lazada",
+      "category": "marketplace",
+      "region": "local",
+      "countries": [
+        "MY"
+      ],
+      "description": "One of Southeast Asia's biggest online marketplaces: electronics, fashion, home and more. Delivers within Malaysia only.",
+      "primary": "https://flcoz.com/g/kcg14baco9d2f8e3e048b654f6e160/",
+      "backup": null,
+      "official": "https://www.lazada.com.my/",
+      "active": "primary"
     }
   ]
 }
