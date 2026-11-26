@@ -56,6 +56,10 @@ def main(path="links.json"):
         if s.get("region") == "india-only" and st_primary != "ok":
             uncertain.append(f"- {name}: India-only store, cannot be tested from a US server ({det}) (not changed)")
             continue
+        # Country-only stores ("local") also block or redirect visitors from other countries.
+        if s.get("region") == "local" and st_primary != "ok":
+            uncertain.append(f"- {name}: country-only store, cannot be tested from a US server ({det}) (not changed)")
+            continue
 
         if st_primary == "uncertain":
             uncertain.append(f"- {name}: primary link answered {det} (not changed)")

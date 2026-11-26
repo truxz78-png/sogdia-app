@@ -68,7 +68,7 @@ def host(u):
 
 ICON = {"OK": "✅", "ROTO": "❌", "BLOQUEO": "🚫", "DUDA": "⚠️"}
 REG = {"worldwide": "Mundial", "usa-europe": "EE. UU. y Europa", "china": "China",
-       "india": "India", "india-only": "Sólo India"}
+       "india": "India", "india-only": "Sólo India", "local": "Sólo su país"}
 
 
 def main(path="links.json"):

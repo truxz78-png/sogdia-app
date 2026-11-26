@@ -126,6 +126,7 @@ footer a{color:var(--p)}
   </div></div>
 
   <div class="note" id="ioNote">These stores only work for shoppers located in India.</div>
+  <div class="note" id="localNote">These stores only sell and deliver inside your country.</div>
 
   <div class="count" id="count"></div>
   <div class="grid" id="grid"></div>
@@ -151,10 +152,37 @@ const IN_INDIA = (()=>{
     return /Asia\/(Kolkata|Calcutta)/.test(tz) || /-IN\b/i.test(langs);
   }catch(e){ return false; }
 })();
+/* Country-only stores (they sell inside one country only) are shown only when the
+   phone's time zone or language says the visitor is in that country. */
+const TZ_COUNTRY = {
+  "Europe/Kiev":"UA","Europe/Kyiv":"UA","Europe/Uzhgorod":"UA","Europe/Zaporozhye":"UA",
+  "Europe/Prague":"CZ","Europe/Budapest":"HU","Europe/Minsk":"BY","Europe/Madrid":"ES","Atlantic/Canary":"ES",
+  "Asia/Dubai":"AE","Asia/Riyadh":"SA","Asia/Kuala_Lumpur":"MY","Asia/Kuching":"MY",
+  "Asia/Ho_Chi_Minh":"VN","Asia/Saigon":"VN","Asia/Bangkok":"TH","Asia/Manila":"PH","Asia/Singapore":"SG",
+  "Asia/Jakarta":"ID","Asia/Pontianak":"ID","Asia/Makassar":"ID","Asia/Jayapura":"ID"
+};
+const LANG_COUNTRY = {uk:"UA", cs:"CZ", hu:"HU", be:"BY", vi:"VN", th:"TH"};
+const COUNTRY_NAME = {UA:"Ukraine", CZ:"Czech Republic", HU:"Hungary", BY:"Belarus", ES:"Spain",
+  AE:"United Arab Emirates", SA:"Saudi Arabia", MY:"Malaysia", VN:"Vietnam", TH:"Thailand",
+  PH:"Philippines", SG:"Singapore", ID:"Indonesia"};
+const MY_COUNTRIES = (()=>{
+  const set = new Set();
+  try{
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+    if (TZ_COUNTRY[tz]) set.add(TZ_COUNTRY[tz]);
+    (navigator.languages || [navigator.language || ""]).forEach(l=>{
+      const [lg, rg] = String(l).split("-");
+      if (rg && COUNTRY_NAME[rg.toUpperCase()]) set.add(rg.toUpperCase());
+      if (LANG_COUNTRY[(lg||"").toLowerCase()]) set.add(LANG_COUNTRY[lg.toLowerCase()]);
+    });
+  }catch(e){}
+  return set;
+})();
+const forMe = s => s.region !== "local" || (s.countries || []).some(c => MY_COUNTRIES.has(c));
 const REGIONS = [
   ["all","All"],["worldwide","Worldwide"],["usa-europe","USA & Europe"],
-  ["china","From China"],["india","India"],["india-only","India Only"]
-].filter(r => IN_INDIA || r[0] !== "india-only");
+  ["china","From China"],["india","India"],["india-only","India Only"],["local","Only in your country"]
+].filter(r => (IN_INDIA || r[0] !== "india-only") && (MY_COUNTRIES.size || r[0] !== "local"));
 const CATS = [
   ["all","All"],["marketplace","Marketplaces"],["electronics","Electronics"],["software","Software & Games"],
   ["fashion","Fashion"],["jewelry","Jewelry"],["beauty","Beauty"],["home","Home"],["gifts","Gifts"],
@@ -260,6 +288,7 @@ function render(){
     const g2 = TILES[hash(s.name) % TILES.length].split(","); T.style.background = "linear-gradient(145deg,"+g2[0]+","+g2[1]+")";
     const rg = c.querySelector(".rg"); rg.textContent = REGION_NAME[s.region] || s.region;
     if (s.region === "india-only") rg.classList.add("io");
+    if (s.region === "local"){ rg.textContent = (COUNTRY_NAME[(s.countries||[])[0]] || "Local") + " only"; rg.classList.add("io"); }
     c.querySelector(".ct").textContent = CAT_NAME[s.category] || s.category;
     if (s.warn) { const w=document.createElement("span"); w.className="badge io"; w.textContent=s.warn; c.querySelector(".badges").appendChild(w); }
     c.querySelector("p").textContent = s.description;
@@ -296,6 +325,7 @@ function apply(){
   save();
   document.getElementById("empty").style.display = n ? "none" : "block";
   document.getElementById("ioNote").style.display = (!ship && region==="india-only") ? "block" : "none";
+  document.getElementById("localNote").style.display = (!ship && region==="local") ? "block" : "none";
 }
 
 async function init(){
@@ -319,9 +349,13 @@ async function init(){
   document.getElementById("miniBtn").onclick = ()=>openFilters(!document.getElementById("filters").classList.contains("float"));
   try{
     const r = await fetch("links.json?v=" + Date.now(), {cache:"no-store"});
-    STORES = (await r.json()).stores.filter(s => IN_INDIA || s.region !== "india-only");
+    STORES = (await r.json()).stores.filter(s => (IN_INDIA || s.region !== "india-only") && forMe(s));
   }catch(e){ STORES = []; }
   if (saved && saved.region === "india-only" && !IN_INDIA) region = "all";
+  if (!STORES.some(s => s.region === "local")){
+    const lc = document.querySelector('#regions [data-v="local"]'); if (lc) lc.remove();
+    if (region === "local") region = "all";
+  }
   render(); apply();
   try{ history.replaceState(cur(), ""); }catch(e){}
   if (saved && saved.y > 0) setTimeout(()=>window.scrollTo(0, saved.y), 60);

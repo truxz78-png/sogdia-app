@@ -683,6 +683,34 @@
       "backup": null,
       "official": "https://www.shein.com",
       "active": "primary"
+    },
+    {
+      "id": "answear-ua",
+      "name": "Answear",
+      "category": "fashion",
+      "region": "local",
+      "countries": [
+        "UA"
+      ],
+      "description": "Clothing, shoes and accessories for women, men and kids. Delivers within Ukraine only.",
+      "primary": "https://hxbok.com/g/h29o15jdr6d2f8e3e048a76d99edd2/",
+      "backup": null,
+      "official": "https://answear.ua/",
+      "active": "primary"
+    },
+    {
+      "id": "campdavid-cz",
+      "name": "Camp David & Soccx",
+      "category": "fashion",
+      "region": "local",
+      "countries": [
+        "CZ"
+      ],
+      "description": "Casual fashion for men and women. Delivers within the Czech Republic only.",
+      "primary": "https://xqjeo.com/g/t39rzrme55d2f8e3e0485474323be3/",
+      "backup": null,
+      "official": "https://www.campdavid-soccx-shop.cz/",
+      "active": "primary"
     }
   ]
 }
