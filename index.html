@@ -167,6 +167,8 @@ const COUNTRY_NAME = {UA:"Ukraine", CZ:"Czech Republic", HU:"Hungary", BY:"Belar
   PH:"Philippines", SG:"Singapore", ID:"Indonesia"};
 const MY_COUNTRIES = (()=>{
   const set = new Set();
+  /* Preview for the owner: ?country=MY shows that country's stores (does not change anything for real visitors). */
+  try{ const q = (new URLSearchParams(location.search).get("country") || "").toUpperCase(); if (COUNTRY_NAME[q]) set.add(q); }catch(e){}
   try{
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
     if (TZ_COUNTRY[tz]) set.add(TZ_COUNTRY[tz]);
