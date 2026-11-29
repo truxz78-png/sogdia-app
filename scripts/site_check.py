@@ -23,6 +23,7 @@ PAGES = {
     "index.html": ['href="privacy.html"', 'href="terms.html"', "autoTranslate",
                    "translate_a/single", "links.json", META],
     "privacy.html": ['src="translate.js"', "Back to", 'href="terms.html"', META],
+    "app.html": ['src="translate.js"', "Back to", "com.sogdia.shop", 'rel="canonical"'],
     "terms.html": ['src="translate.js"', "Back to", "Governing Law", 'href="privacy.html"', META],
     "translate.js": ["translate_a/single"],
     "links.json": ['"stores"'],
@@ -49,7 +50,7 @@ for page, needed in PAGES.items():
     except Exception as e:
         problems.append(f"- **{page}**: does not open ({e})")
 if not problems:
-    print("OK: all pages open and have their key parts (home, privacy.html, terms.html, translate.js, links.json).")
+    print("OK: all pages open and have their key parts (home, app.html, privacy.html, terms.html, translate.js, links.json).")
 
 # 2) Translator
 busy, errors, ok_lang = [], [], None
