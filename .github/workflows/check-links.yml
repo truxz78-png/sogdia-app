@@ -39,4 +39,4 @@ jobs:
         if: hashFiles('report.md') != ''
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh issue create --title "Link check $(date +%Y-%m-%d)" --body-file report.md
+        run: sed -i "1i @truxz78-png" report.md && gh issue create --title "Link check $(date +%Y-%m-%d)" --body-file report.md
