@@ -725,6 +725,21 @@
       "backup": null,
       "official": "https://www.lazada.com.my/",
       "active": "primary"
+    },
+    {
+      "id": "miravia-es",
+      "name": "Miravia",
+      "category": "marketplace",
+      "region": "local",
+      "countries": [
+        "ES",
+        "PT"
+      ],
+      "description": "Online marketplace with fashion, beauty, home and electronics from top brands.",
+      "primary": "https://sgkaa.com/g/7xeenx9ms2f977a19dec903dd028f6/",
+      "backup": null,
+      "official": "https://www.miravia.es",
+      "active": "primary"
     }
   ]
 }
