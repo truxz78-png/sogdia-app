@@ -158,14 +158,14 @@ const IN_INDIA = (()=>{
 const TZ_COUNTRY = {
   "Europe/Kiev":"UA","Europe/Kyiv":"UA","Europe/Uzhgorod":"UA","Europe/Zaporozhye":"UA",
   "Europe/Prague":"CZ","Europe/Budapest":"HU","Europe/Minsk":"BY","Europe/Madrid":"ES","Atlantic/Canary":"ES","Europe/Lisbon":"PT","Atlantic/Madeira":"PT","Atlantic/Azores":"PT",
-  "Asia/Dubai":"AE","Asia/Riyadh":"SA","Asia/Kuala_Lumpur":"MY","Asia/Kuching":"MY",
+  "Asia/Dubai":"AE","Asia/Riyadh":"SA","Asia/Kuwait":"KW","Asia/Qatar":"QA","Asia/Bahrain":"BH","Asia/Muscat":"OM","Africa/Cairo":"EG","Asia/Karachi":"PK","Asia/Kuala_Lumpur":"MY","Asia/Kuching":"MY",
   "Asia/Ho_Chi_Minh":"VN","Asia/Saigon":"VN","Asia/Bangkok":"TH","Asia/Manila":"PH","Asia/Singapore":"SG",
   "Asia/Jakarta":"ID","Asia/Pontianak":"ID","Asia/Makassar":"ID","Asia/Jayapura":"ID"
 };
 const LANG_COUNTRY = {uk:"UA", cs:"CZ", hu:"HU", be:"BY", vi:"VN", th:"TH"};
 const COUNTRY_NAME = {UA:"Ukraine", CZ:"Czech Republic", HU:"Hungary", BY:"Belarus", ES:"Spain",
   AE:"United Arab Emirates", SA:"Saudi Arabia", MY:"Malaysia", VN:"Vietnam", TH:"Thailand",
-  PH:"Philippines", SG:"Singapore", ID:"Indonesia", PT:"Portugal"};
+  PH:"Philippines", SG:"Singapore", ID:"Indonesia", PT:"Portugal", KW:"Kuwait", QA:"Qatar", BH:"Bahrain", OM:"Oman", EG:"Egypt", PK:"Pakistan"};
 const MY_COUNTRIES = (()=>{
   const set = new Set();
   /* Preview for the owner: ?country=MY shows that country's stores (does not change anything for real visitors). */
@@ -291,7 +291,7 @@ function render(){
     const g2 = TILES[hash(s.name) % TILES.length].split(","); T.style.background = "linear-gradient(145deg,"+g2[0]+","+g2[1]+")";
     const rg = c.querySelector(".rg"); rg.textContent = REGION_NAME[s.region] || s.region;
     if (s.region === "india-only") rg.classList.add("io");
-    if (s.region === "local"){ rg.textContent = ((s.countries||[]).map(c=>COUNTRY_NAME[c]).filter(Boolean).join(" & ") || "Local") + " only"; rg.classList.add("io"); }
+    if (s.region === "local"){ rg.textContent = (s.area || (s.countries||[]).map(c=>COUNTRY_NAME[c]).filter(Boolean).join(" & ") || "Local") + " only"; rg.classList.add("io"); }
     c.querySelector(".ct").textContent = CAT_NAME[s.category] || s.category;
     if (s.warn) { const w=document.createElement("span"); w.className="badge io"; w.textContent=s.warn; c.querySelector(".badges").appendChild(w); }
     c.querySelector("p").textContent = s.description;

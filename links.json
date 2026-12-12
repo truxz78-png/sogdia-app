@@ -740,6 +740,88 @@
       "backup": null,
       "official": "https://www.miravia.es",
       "active": "primary"
+    },
+    {
+      "id": "levelshoes",
+      "name": "Level Shoes",
+      "category": "fashion",
+      "region": "local",
+      "countries": [
+        "AE",
+        "SA",
+        "KW",
+        "QA",
+        "BH",
+        "OM",
+        "EG"
+      ],
+      "description": "Luxury and designer shoes, sneakers and bags from top brands.",
+      "primary": "https://go.urtrackinglink.com/aff_c?offer_id=1899&aff_id=175079",
+      "backup": null,
+      "official": "https://www.levelshoes.com",
+      "active": "primary",
+      "area": "Gulf & Egypt"
+    },
+    {
+      "id": "bloomingdales-ae",
+      "name": "Bloomingdale's",
+      "category": "fashion",
+      "region": "local",
+      "countries": [
+        "AE",
+        "SA",
+        "KW"
+      ],
+      "description": "Designer fashion, beauty and home from the famous department store.",
+      "primary": "https://go.urtrackinglink.com/aff_c?offer_id=1637&aff_id=175079",
+      "backup": null,
+      "official": "https://bloomingdales.ae",
+      "active": "primary",
+      "area": "UAE, Saudi Arabia & Kuwait"
+    },
+    {
+      "id": "nike-qa",
+      "name": "Nike",
+      "category": "fashion",
+      "region": "local",
+      "countries": [
+        "QA"
+      ],
+      "description": "Sneakers, sportswear and gear from Nike.",
+      "primary": "https://go.urtrackinglink.com/aff_c?offer_id=1930&aff_id=175079",
+      "backup": null,
+      "official": "https://www.nike.com",
+      "active": "primary"
+    },
+    {
+      "id": "underarmour-ae",
+      "name": "Under Armour",
+      "category": "fashion",
+      "region": "local",
+      "countries": [
+        "AE",
+        "SA"
+      ],
+      "description": "Sportswear, running shoes and training gear.",
+      "primary": "https://go.urtrackinglink.com/aff_c?offer_id=1580&aff_id=175079",
+      "backup": null,
+      "official": "https://www.underarmour.ae",
+      "active": "primary",
+      "area": "UAE & Saudi Arabia"
+    },
+    {
+      "id": "daraz-pk",
+      "name": "Daraz",
+      "category": "marketplace",
+      "region": "local",
+      "countries": [
+        "PK"
+      ],
+      "description": "Pakistan's online marketplace for electronics, fashion and home.",
+      "primary": "https://go.urtrackinglink.com/aff_c?offer_id=164&aff_id=175079",
+      "backup": null,
+      "official": "https://www.daraz.pk",
+      "active": "primary"
     }
   ]
 }
