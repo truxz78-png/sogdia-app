@@ -44,6 +44,7 @@ main{max-width:1000px;margin:0 auto;padding:16px}
 .badges{display:flex;gap:6px;flex-wrap:wrap}
 .badge{font-size:.72rem;padding:3px 8px;border-radius:999px;background:#f1ebdf;color:#6b5a3a}
 .badge.io{background:#fbe3dc;color:#8a3420}
+.promo{margin:8px 0 0;padding:8px 10px;border:1px dashed #e8743b;border-radius:10px;background:#fff4ec;color:#8a3420;font-size:.85rem;font-weight:600}
 .btn{display:block;text-align:center;text-decoration:none;background:var(--gold);color:var(--lapis);font-weight:700;padding:10px;border-radius:10px}
 .btn:active{background:var(--gold2)}
 .ext{font-size:.72rem;color:var(--muted);text-align:center}
@@ -87,7 +88,7 @@ header{background:var(--p);background:radial-gradient(120% 140% at 85% 0%,var(--
 .card{border-color:var(--line);border-radius:18px;box-shadow:0 4px 14px rgba(0,0,0,.05);display:grid;grid-template-columns:58px 1fr;column-gap:12px;row-gap:8px;align-items:center}
 .card .tile{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.25rem;letter-spacing:.02em;box-shadow:inset 0 -6px 12px rgba(0,0,0,.15),0 3px 8px rgba(0,0,0,.12);font-family:Georgia,serif}
 .card .head{display:flex;flex-direction:column;gap:5px;min-width:0}
-.card p,.card .btn,.card .ext{grid-column:1/-1}
+.card p,.card .btn,.card .ext,.card .promo{grid-column:1/-1}
 .badge{background:var(--ptint);color:var(--p)}
 .btn{background:var(--cta);background:linear-gradient(180deg,var(--cta2),var(--cta));color:var(--ctaink);border-radius:12px}
 footer a{color:var(--p)}
@@ -295,6 +296,10 @@ function render(){
     c.querySelector(".ct").textContent = CAT_NAME[s.category] || s.category;
     if (s.warn) { const w=document.createElement("span"); w.className="badge io"; w.textContent=s.warn; c.querySelector(".badges").appendChild(w); }
     c.querySelector("p").textContent = s.description;
+    /* Temporary promo code: only for its countries, hides itself after "until". */
+    if (s.promo && Date.now() <= Date.parse(s.promo.until) && (!s.promo.countries || s.promo.countries.some(k=>MY_COUNTRIES.has(k)))) {
+      const pr=document.createElement("div"); pr.className="promo"; pr.textContent=s.promo.text; c.querySelector("p").after(pr);
+    }
     c.querySelector("a").href = linkFor(s);
     T.style.cursor = "pointer"; c.querySelector("h3").style.cursor = "pointer";
     T.onclick = c.querySelector("h3").onclick = ()=>c.querySelector("a").click();

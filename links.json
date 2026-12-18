@@ -363,7 +363,14 @@
       "backup": null,
       "official": "https://world.taobao.com",
       "active": "primary",
-      "warn": "Chinese website"
+      "warn": "Chinese website",
+      "promo": {
+        "text": "Code TBYESSAVE: RM20 off orders over RM150 · free shipping to Malaysia · until 25 Dec",
+        "countries": [
+          "MY"
+        ],
+        "until": "2026-12-25T23:59:59+08:00"
+      }
     },
     {
       "id": "tatacliq",
