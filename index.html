@@ -86,11 +86,12 @@ header{position:relative}
 .lmodal[hidden]{display:none}
 .lbox{width:min(300px,92vw);max-height:75vh;background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.35);display:flex;flex-direction:column;overflow:hidden}
 .lhead{display:flex;gap:6px;padding:10px;border-bottom:1px solid #e5ecee}
-.lhead input{flex:1;min-width:0;padding:8px 10px;border:1px solid #cfdadd;border-radius:10px;font:inherit;font-size:.9rem}
-.lclose{border:0;background:#eef3f4;border-radius:10px;width:36px;font-size:16px;cursor:pointer;color:#14213d}
+.lhead{justify-content:space-between;align-items:center}
+.ltitle{font-size:1.2rem;padding-left:4px}
+.lclose{border:0;background:#eef3f4;border-radius:10px;width:36px;height:36px;font-size:16px;cursor:pointer;color:#14213d}
 .llist{list-style:none;margin:0;padding:4px 0;overflow-y:auto}
 .llist li{padding:10px 14px;cursor:pointer;color:#14213d;font-size:.95rem;display:flex;justify-content:space-between;gap:8px}
-.llist li small{color:#7a8a90;text-transform:uppercase}
+.llist li small{color:#7a8a90;font-size:.78rem;text-align:right}
 .llist li.on{background:#e6f2f3;font-weight:700}
 .vmodal{position:fixed;inset:0;z-index:1000;background:rgba(5,20,26,.85);display:flex;align-items:center;justify-content:center;padding:16px}
 .vmodal[hidden]{display:none}
@@ -141,7 +142,7 @@ footer a{color:var(--p)}
 </div>
 <div class="lmodal" id="lmodal" hidden>
   <div class="lbox">
-    <div class="lhead"><input id="lsearch" type="search" placeholder="🔍" autocomplete="off" aria-label="Search language"><button class="lclose" id="lclose" type="button" aria-label="Close">✕</button></div>
+    <div class="lhead"><span class="ltitle notranslate">🌐</span><button class="lclose" id="lclose" type="button" aria-label="Close">✕</button></div>
     <ul class="llist notranslate" id="llist"></ul>
   </div>
 </div>
@@ -409,7 +410,7 @@ async function init(){
 /* ===== Language choice =====
    Order: ?lang=xx in the address (used to record the video) → the language the visitor
    picked with the 🌐 button (saved on the device) → the phone/browser language. */
-const LANGS = [["af","Afrikaans"],["sq","Shqip"],["am","አማርኛ"],["ar","العربية"],["hy","Հայերեն"],["az","Azərbaycanca"],["bn","বাংলা"],["bs","Bosanski"],["bg","Български"],["ca","Català"],["zh-CN","中文 (简体)"],["zh-TW","中文 (繁體)"],["hr","Hrvatski"],["cs","Čeština"],["da","Dansk"],["nl","Nederlands"],["en","English"],["et","Eesti"],["tl","Filipino"],["fi","Suomi"],["fr","Français"],["ka","ქართული"],["de","Deutsch"],["el","Ελληνικά"],["gu","ગુજરાતી"],["ht","Kreyòl ayisyen"],["ha","Hausa"],["he","עברית"],["hi","हिन्दी"],["hu","Magyar"],["is","Íslenska"],["ig","Igbo"],["id","Bahasa Indonesia"],["ga","Gaeilge"],["it","Italiano"],["ja","日本語"],["kn","ಕನ್ನಡ"],["kk","Қазақ"],["km","ខ្មែរ"],["ko","한국어"],["ky","Кыргызча"],["lo","ລາວ"],["lv","Latviešu"],["lt","Lietuvių"],["mk","Македонски"],["ms","Bahasa Melayu"],["ml","മലയാളം"],["mr","मराठी"],["mn","Монгол"],["my","မြန်မာ"],["ne","नेपाली"],["no","Norsk"],["fa","فارسی"],["pl","Polski"],["pt","Português"],["pa","ਪੰਜਾਬੀ"],["ro","Română"],["ru","Русский"],["sr","Српски"],["si","සිංහල"],["sk","Slovenčina"],["sl","Slovenščina"],["so","Soomaali"],["es","Español"],["sw","Kiswahili"],["sv","Svenska"],["ta","தமிழ்"],["te","తెలుగు"],["th","ไทย"],["tr","Türkçe"],["uk","Українська"],["ur","اردو"],["uz","Oʻzbekcha"],["vi","Tiếng Việt"],["yo","Yorùbá"],["zu","isiZulu"]];
+const LANGS = [["af","Afrikaans","Afrikaans"],["sq","Shqip","Albanian"],["am","አማርኛ","Amharic"],["ar","العربية","Arabic"],["hy","Հայերեն","Armenian"],["az","Azərbaycanca","Azerbaijani"],["bn","বাংলা","Bengali"],["bs","Bosanski","Bosnian"],["bg","Български","Bulgarian"],["ca","Català","Catalan"],["zh-CN","中文 (简体)","Chinese (Simplified)"],["zh-TW","中文 (繁體)","Chinese (Traditional)"],["hr","Hrvatski","Croatian"],["cs","Čeština","Czech"],["da","Dansk","Danish"],["nl","Nederlands","Dutch"],["en","English","English"],["et","Eesti","Estonian"],["tl","Filipino","Filipino"],["fi","Suomi","Finnish"],["fr","Français","French"],["ka","ქართული","Georgian"],["de","Deutsch","German"],["el","Ελληνικά","Greek"],["gu","ગુજરાતી","Gujarati"],["ht","Kreyòl ayisyen","Haitian Creole"],["ha","Hausa","Hausa"],["he","עברית","Hebrew"],["hi","हिन्दी","Hindi"],["hu","Magyar","Hungarian"],["is","Íslenska","Icelandic"],["ig","Igbo","Igbo"],["id","Bahasa Indonesia","Indonesian"],["ga","Gaeilge","Irish"],["it","Italiano","Italian"],["ja","日本語","Japanese"],["kn","ಕನ್ನಡ","Kannada"],["kk","Қазақ","Kazakh"],["km","ខ្មែរ","Khmer"],["ko","한국어","Korean"],["ky","Кыргызча","Kyrgyz"],["lo","ລາວ","Lao"],["lv","Latviešu","Latvian"],["lt","Lietuvių","Lithuanian"],["mk","Македонски","Macedonian"],["ms","Bahasa Melayu","Malay"],["ml","മലയാളം","Malayalam"],["mr","मराठी","Marathi"],["mn","Монгол","Mongolian"],["my","မြန်မာ","Myanmar (Burmese)"],["ne","नेपाली","Nepali"],["no","Norsk","Norwegian"],["fa","فارسی","Persian"],["pl","Polski","Polish"],["pt","Português","Portuguese"],["pa","ਪੰਜਾਬੀ","Punjabi"],["ro","Română","Romanian"],["ru","Русский","Russian"],["sr","Српски","Serbian"],["si","සිංහල","Sinhala"],["sk","Slovenčina","Slovak"],["sl","Slovenščina","Slovenian"],["so","Soomaali","Somali"],["es","Español","Spanish"],["sw","Kiswahili","Swahili"],["sv","Svenska","Swedish"],["ta","தமிழ்","Tamil"],["te","తెలుగు","Telugu"],["th","ไทย","Thai"],["tr","Türkçe","Turkish"],["uk","Українська","Ukrainian"],["ur","اردو","Urdu"],["uz","Oʻzbekcha","Uzbek"],["vi","Tiếng Việt","Vietnamese"],["yo","Yorùbá","Yoruba"],["zu","isiZulu","Zulu"]]; /* [code, own name, English name], A–Z by English name */
 function sogdiaLang(){
   let q=""; try{ q=new URLSearchParams(location.search).get("lang")||""; }catch(e){}
   let s=""; try{ s=localStorage.getItem("sogdia_lang")||""; }catch(e){}
@@ -420,12 +421,12 @@ function sogdiaLang(){
 }
 (function(){
   const cur=sogdiaLang(), btn=document.getElementById("lbtn"), m=document.getElementById("lmodal"),
-        list=document.getElementById("llist"), search=document.getElementById("lsearch");
+        list=document.getElementById("llist");
   if(!btn||!m) return;
   document.getElementById("lcode").textContent = cur.split("-")[0].toUpperCase();
-  LANGS.slice().sort((a,b)=>a[1].localeCompare(b[1])).forEach(([code,name])=>{
-    const li=document.createElement("li"); li.dataset.code=code; li.dataset.k=(name+" "+code).toLowerCase();
-    li.innerHTML="<span></span><small></small>"; li.firstChild.textContent=name; li.lastChild.textContent=code.split("-")[0];
+  LANGS.forEach(([code,name,en])=>{
+    const li=document.createElement("li"); li.dataset.code=code;
+    li.innerHTML="<span></span><small></small>"; li.firstChild.textContent=name; li.lastChild.textContent=(name===en?"":en);
     if(code.toLowerCase()===cur.toLowerCase()) li.className="on";
     li.addEventListener("click",()=>{
       try{ localStorage.setItem("sogdia_lang",code); }catch(e){}
@@ -434,10 +435,9 @@ function sogdiaLang(){
     list.appendChild(li);
   });
   const close=()=>{ m.hidden=true; };
-  btn.addEventListener("click",()=>{ m.hidden=false; search.value=""; list.querySelectorAll("li").forEach(li=>li.hidden=false); const on=list.querySelector(".on"); if(on) on.scrollIntoView({block:"center"}); });
+  btn.addEventListener("click",()=>{ m.hidden=false; const on=list.querySelector(".on"); if(on) on.scrollIntoView({block:"center"}); });
   document.getElementById("lclose").addEventListener("click",close);
   m.addEventListener("click",e=>{ if(e.target===m) close(); });
-  search.addEventListener("input",()=>{ const v=search.value.trim().toLowerCase(); list.querySelectorAll("li").forEach(li=>li.hidden=!!v && !li.dataset.k.includes(v)); });
 })();
 
 /* ===== Automatic translation (no Google banner) ===== */
