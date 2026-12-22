@@ -8,7 +8,8 @@
  */
 (function () {
   'use strict';
-  var lang = String(navigator.language || navigator.userLanguage || 'en').split('-')[0].toLowerCase();
+  var q = ''; try { q = new URLSearchParams(location.search).get('lang') || ''; } catch (e) {}
+  var lang = String(q || navigator.language || navigator.userLanguage || 'en').split('-')[0].toLowerCase();
   if (!lang || lang === 'en') return;
 
   var KEEP = {};

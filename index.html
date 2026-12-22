@@ -373,7 +373,8 @@ async function init(){
 /* ===== Automatic translation (no Google banner) ===== */
 const KEEP = new Set(["sogdia","driftforgedev"]);
 async function autoTranslate(){
-  let lang = (navigator.language || navigator.userLanguage || "en").split("-")[0].toLowerCase();
+  /* ?lang=en (or another code) forces a language, e.g. to record the promo video in English. */
+  let lang = (new URLSearchParams(location.search).get("lang") || navigator.language || navigator.userLanguage || "en").split("-")[0].toLowerCase();
   if (!lang || lang === "en") return;
   STORES.forEach(s=>KEEP.add(s.name.toLowerCase()));
   let cache = {};
