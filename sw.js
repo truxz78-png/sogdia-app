@@ -1,6 +1,6 @@
 /* Sogdia service worker: network-first.
    Always tries the internet first (fresh content); if offline, shows the last saved copy. */
-const CACHE = "sogdia-v2";
+const CACHE = "sogdia-v3";
 
 self.addEventListener("install", () => self.skipWaiting());
 

@@ -8,8 +8,12 @@
  */
 (function () {
   'use strict';
+  // Same choice as the home page: ?lang=xx → language picked with the 🌐 button → phone language.
   var q = ''; try { q = new URLSearchParams(location.search).get('lang') || ''; } catch (e) {}
-  var lang = String(q || navigator.language || navigator.userLanguage || 'en').split('-')[0].toLowerCase();
+  var s = ''; try { s = localStorage.getItem('sogdia_lang') || ''; } catch (e) {}
+  var lang = String(q || s || navigator.language || navigator.userLanguage || 'en').toLowerCase();
+  if (lang.indexOf('zh') === 0) lang = /tw|hk|mo|hant/.test(lang) ? 'zh-TW' : 'zh-CN';
+  else { lang = lang.split('-')[0]; lang = ({nb: 'no', nn: 'no', iw: 'he', fil: 'tl'})[lang] || lang; }
   if (!lang || lang === 'en') return;
 
   var KEEP = {};
