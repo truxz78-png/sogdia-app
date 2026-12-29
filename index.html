@@ -107,7 +107,8 @@ header{position:relative}
 .ship.on{background:var(--p);border-color:var(--p)}
 .grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
 .card{border-color:var(--line);border-radius:18px;box-shadow:0 4px 14px rgba(0,0,0,.05);display:grid;grid-template-columns:58px 1fr;column-gap:12px;row-gap:8px;align-items:center}
-.card .tile{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.25rem;letter-spacing:.02em;box-shadow:inset 0 -6px 12px rgba(0,0,0,.15),0 3px 8px rgba(0,0,0,.12);font-family:Georgia,serif}
+.card .tile{position:relative;overflow:hidden;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.25rem;letter-spacing:.02em;box-shadow:inset 0 -6px 12px rgba(0,0,0,.15),0 3px 8px rgba(0,0,0,.12);font-family:Georgia,serif}
+.card .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .card .head{display:flex;flex-direction:column;gap:5px;min-width:0}
 .card p,.card .btn,.card .ext,.card .promo{grid-column:1/-1}
 .badge{background:var(--ptint);color:var(--p)}
@@ -326,6 +327,8 @@ function render(){
       '<div class="ext">Opens partner site</div>';
     c.querySelector("h3").textContent = s.name;
     const T = c.querySelector(".tile"); T.textContent = initials(s.name);
+    /* Product icon (icons/<id>.webp, ~1.3 KB). Loads only when the card is near the screen; the coloured initial stays if it fails. */
+    const im = document.createElement("img"); im.src = "icons/" + s.id + ".webp"; im.alt = ""; im.width = 58; im.height = 58; im.loading = "lazy"; im.decoding = "async"; im.onerror = ()=>im.remove(); T.appendChild(im);
     const g2 = TILES[hash(s.name) % TILES.length].split(","); T.style.background = "linear-gradient(145deg,"+g2[0]+","+g2[1]+")";
     const rg = c.querySelector(".rg"); rg.textContent = REGION_NAME[s.region] || s.region;
     if (s.region === "india-only") rg.classList.add("io");
