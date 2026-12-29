@@ -10,18 +10,21 @@ It only checks and reports. It NEVER changes the pages or the legal text.
    - HTTP 429 (Google busy: GitHub servers are shared by thousands of users) = only a WARNING
      in the log. No alert. It is tried again next week.
    - A real error (empty answer, another HTTP code, an answer that is not JSON) = alert.
+3. Store icons: every store in links.json must have its picture icons/<id>.webp,
+   it must open, be a real WebP image and stay small (under 15 KB), so the app stays fast.
+   A missing icon is not a crash (the card shows the coloured initial), but the robot reports it.
 Problems are added to report.md, and the workflow opens a GitHub Issue with them.
 The full language test of the legal text is NOT run here (it always gets 429 from GitHub);
 run it from Termux only when the legal text changes.
 """
 import json, os, time, urllib.request, urllib.parse, urllib.error
 
-BASE = "https://truxz78-png.github.io/sogdia-app/"
+BASE = os.environ.get("SITE_BASE", "https://truxz78-png.github.io/sogdia-app/")
 UA = "Mozilla/5.0"
 META = '<meta name="google" content="notranslate">'
 PAGES = {
     "index.html": ['href="privacy.html"', 'href="terms.html"', "autoTranslate",
-                   "translate_a/single", "links.json", META],
+                   "translate_a/single", "links.json", "icons/", META],
     "privacy.html": ['src="translate.js"', "Back to", 'href="terms.html"', META],
     "app.html": ['src="translate.js"', "Back to", "com.sogdia.shop", 'rel="canonical"'],
     "terms.html": ['src="translate.js"', "Back to", "Governing Law", 'href="privacy.html"', META],
@@ -87,6 +90,33 @@ elif errors:
 else:
     print(f"AVISO: Google estaba ocupado (HTTP 429 en {', '.join(busy)}). No es un fallo de la página; "
           "se vuelve a probar la próxima semana.")
+
+# 3) Store icons
+icon_problems, total = [], 0
+try:
+    _, body = get(BASE + "links.json?robot=1")
+    stores = json.loads(body)["stores"]
+    for st in stores:
+        sid = st.get("id", "?")
+        try:
+            req = urllib.request.Request(BASE + "icons/" + sid + ".webp", headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                data = r.read()
+            total += len(data)
+            if not (data[:4] == b"RIFF" and data[8:12] == b"WEBP"):
+                icon_problems.append(f"`{sid}`: the file is not a WebP image")
+            elif len(data) > 15000:
+                icon_problems.append(f"`{sid}`: too heavy ({len(data)//1024} KB, limit 15 KB)")
+        except urllib.error.HTTPError as e:
+            icon_problems.append(f"`{sid}`: icons/{sid}.webp missing (HTTP {e.code}) - the card shows the initial instead")
+        except Exception as e:
+            icon_problems.append(f"`{sid}`: icon does not open ({e})")
+    if icon_problems:
+        problems.append("- **Store icons**: " + "; ".join(icon_problems))
+    else:
+        print(f"OK: los {len(stores)} iconos de tiendas abren y pesan {total//1024} KB en total.")
+except Exception as e:
+    problems.append(f"- **Store icons**: could not read links.json ({e})")
 
 if problems:
     text = "\n\n## Site check (pages and translator)\n\n" + "\n".join(problems) + "\n"
